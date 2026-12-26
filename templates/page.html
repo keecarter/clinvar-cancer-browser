@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Hereditary Cancer Variant Browser</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/browse.css">
+</head>
+<body>
+<header><h1>Hereditary Cancer Variant Browser</h1><p>Explore genetic variants in hereditary cancer-associated genes</p></header>
+<nav><a href="../index.html">Home</a><a href="browse.cgi">Browse Variants</a><a href="search.cgi">Search</a></nav>
+<main><p id="dashboard-status" class="hint" role="status" aria-live="polite"></p>{% block content %}{% endblock %}</main>
+<footer><p>Developed by Keidra Carter</p></footer>
+<script src="../js/jquery-3.7.1.min.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

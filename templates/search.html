@@ -1,0 +1,23 @@
+{% extends "page.html" %}
+{% block content %}
+<section class="browse-panel">
+    <h2>Search Variants</h2>
+    <form action="search.cgi" method="get">
+        <label for="search">Gene, HGVS, rsID, ClinVar Variation ID or condition</label>
+        <div class="search-bar">
+            <input type="search" id="search" name="q" value="{{ term }}" maxlength="200" required>
+            <button type="submit">Search</button>
+        </div>
+    </form>
+    <p class="hint">Try BRCA1, c.68_69del, rs80357064 or 17660. IDs match exactly. HGVS searches accept partial text.</p>
+    <p class="hint">Condition searches match all terms in one name, in any order. For example, breast cancer also finds Familial cancer of breast.</p>
+</section>
+{% if result is not none %}
+<section class="browse-panel">
+    <h2>Search Results</h2>
+    <p><strong>{{ result.total|countfmt }}</strong> matching variant{{ '' if result.total == 1 else 's' }} for “{{ term }}”</p>
+    {% set empty_message = 'No matching variants found. Try a different search term.' %}
+    {% include "results.html" %}
+</section>
+{% endif %}
+{% endblock %}

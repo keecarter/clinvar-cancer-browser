@@ -1,0 +1,46 @@
+<p class="hint">
+    {% if result.total %}Showing {{ (result.offset + 1)|countfmt }}–{{ (result.offset + result.rows|length)|countfmt }} of {{ result.total|countfmt }}{% else %}Showing 0 results{% endif %}
+    · GRCh38 · Up to {{ result.limit }} variants per page. Select a variant ID for details.
+</p>
+<div class="table-scroll">
+    <table class="variant-table">
+        <thead>
+            <tr>
+                {% for heading in ["ClinVar ID / Variant", "Gene", "Location", "Type", "Clinical significance", "Review stars", "Associated conditions"] %}
+                <th scope="col">{{ heading }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in result.rows %}
+            <tr>
+                <td>
+                    <a href="{{ url('variant.cgi', id=row.clinvar_variation_id) }}">{{ row.clinvar_variation_id }}</a>
+                    <small>{{ row.variant_name|known }}</small>
+                    {% if term is defined %}<small>{{ row.rsid or 'No rsID' }}</small>{% endif %}
+                </td>
+                <td>{{ row.genes|join(', ') or 'Unknown' }}</td>
+                <td>
+                    {% if row.chromosome and row.start_position is not none %}
+                    chr{{ row.chromosome }}:{{ row.start_position|countfmt }}{% if row.end_position is not none and row.end_position != row.start_position %}–{{ row.end_position|countfmt }}{% endif %}
+                    {% else %}Unknown{% endif %}
+                </td>
+                <td>{{ row.variant_type|known }}</td>
+                <td>{{ row.clinical_significance|known }}</td>
+                <td>{{ row.review_stars ~ '/4' if row.review_stars is not none else 'Unknown' }}</td>
+                <td>
+                    {{ row.conditions[:3]|join('; ') or 'Not provided' }}
+                    {% if row.conditions|length > 3 %} (+{{ row.conditions|length - 3 }} more){% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7">{{ empty_message }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="pagination">
+    {% if result.previous %}<a class="page-link" href="{{ result.previous }}">Previous</a>{% endif %}
+    <span>Page {{ result.page|countfmt }} of {{ result.pages|countfmt }}</span>
+    {% if result.next %}<a class="page-link" href="{{ result.next }}">Next</a>{% endif %}
+</div>

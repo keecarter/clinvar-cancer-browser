@@ -1,0 +1,57 @@
+{% extends "page.html" %}
+{% macro dropdown(name, label, placeholder, choices) %}
+<label>{{ label }}
+    <select name="{{ name }}">
+        <option value="">{{ placeholder }}</option>
+        {% for item in choices %}
+        {% set value = item.label if item is mapping else item|string %}
+        <option value="{{ value }}"{% if value == filters[name] %} selected{% endif %}>{{ value }}{% if name == "stars" %} star{{ "" if value == "1" else "s" }}{% endif %}</option>
+        {% endfor %}
+    </select>
+</label>
+{% endmacro %}
+{% block content %}
+<div id="browse-dashboard">
+    <section class="browse-panel">
+        <h2>Browse Variants — {{ filters.gene or 'All five genes' }}</h2>
+        <div class="browse-summary">
+            <div><strong>{{ gene_total|countfmt }}</strong><span>Variants in selected gene scope</span></div>
+            <div><strong>{{ result.total|countfmt }}</strong><span>Matching current filters</span></div>
+        </div>
+        <form method="get" action="browse.cgi" class="browse-filters">
+            {{ dropdown('gene', 'Gene', 'All genes', genes) }}
+            {{ dropdown('significance', 'Clinical significance', 'All classifications', summary) }}
+            {{ dropdown('type', 'Variant type', 'All types', types) }}
+            {{ dropdown('stars', 'Review stars', 'All review levels', range(5)) }}
+            {{ dropdown('review', 'Review status', 'All review statuses', reviews) }}
+            <button type="submit">Apply filters</button>
+            <a href="{{ url('browse.cgi', gene=filters.gene) }}">Clear filters</a>
+        </form>
+    </section>
+    <section class="browse-panel">
+        <h2>Clinical Significance Distribution</h2>
+        <p class="hint">This chart shows all variants in the selected gene scope before other filters apply. Select a bar to browse that classification.</p>
+        <div class="significance-chart">
+            {% for item in summary %}
+            <a class="chart-row" href="{{ item.link }}">
+                <span>{{ item.label }}</span>
+                <span class="chart-track"><span style="width:{{ '%.4f'|format(item.percent) }}%"></span></span>
+                <strong>{{ item.n|countfmt }} ({{ '%.1f'|format(item.percent) }}%)</strong>
+            </a>
+            {% else %}
+            <p>No variants available.</p>
+            {% endfor %}
+        </div>
+        <p class="hint">Review stars describe the level of review. ClinVar classifications alone cannot establish a diagnosis.</p>
+    </section>
+    <section class="browse-panel">
+        <h2>Genomic Position Distribution</h2>
+        {% include "position_plot.html" %}
+    </section>
+    <section class="browse-panel">
+        <h2>Variant Results</h2>
+        {% set empty_message = 'No variants match the selected filters.' %}
+        {% include "results.html" %}
+    </section>
+</div>
+{% endblock %}

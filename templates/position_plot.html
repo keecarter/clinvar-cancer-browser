@@ -1,0 +1,29 @@
+{% if plot.message is defined %}
+<p>{{ plot.message }}</p>
+{% else %}
+<p class="hint">{{ plot.plotted|countfmt }} of {{ result.total|countfmt }} matching variants plotted on chromosome {{ plot.chrom }}.
+    Each bin covers {{ plot.width|countfmt }} bp across the observed start coordinates. The last bin can extend beyond the final observation.
+    Records without usable positions or on other chromosomes are excluded.</p>
+<div class="position-scroll">
+<svg class="position-svg" viewBox="0 0 760 235" role="group" aria-label="Stacked histogram of variant start coordinates by classification">
+    {% for tick in plot.ticks %}
+    <line x1="58" x2="738" y1="{{ tick.y }}" y2="{{ tick.y }}" stroke="#dce3ea"/>
+    <text x="50" y="{{ tick.y + 4 }}" text-anchor="end">{{ tick.value|countfmt }}</text>
+    {% endfor %}
+    {% for bar in plot.segments %}
+    {% set description %}chr{{ plot.chrom }}:{{ bar.start|countfmt }}–{{ bar.end|countfmt }} | {{ bar.label }}: {{ bar.count|countfmt }} variant{{ '' if bar.count == 1 else 's' }}{% endset %}
+    <rect class="position-bin" x="{{ bar.x }}" y="{{ bar.y }}" width="{{ bar.width }}" height="{{ bar.height }}"
+          fill="{{ plot.colors[bar.label] }}" tabindex="0" role="button" aria-label="{{ description }}" data-description="{{ description }}">
+        <title>{{ description }}</title>
+    </rect>
+    {% endfor %}
+    <text x="58" y="210">{{ plot.lo|countfmt }}</text>
+    <text x="738" y="210" text-anchor="end">{{ plot.axis_end|countfmt }}</text>
+    <text x="398" y="230" text-anchor="middle">GRCh38 chromosome {{ plot.chrom }} start coordinate (bp)</text>
+</svg>
+</div>
+<div class="position-legend">
+    {% for label, color in plot.colors.items() %}<span><i style="background:{{ color }}"></i>{{ label }}</span>{% endfor %}
+</div>
+<p class="position-description" aria-live="polite">Select or focus a bar segment to inspect its coordinate interval and count.</p>
+{% endif %}

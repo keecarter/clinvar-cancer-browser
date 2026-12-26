@@ -1,0 +1,56 @@
+{% extends "page.html" %}
+{% macro fields(items) %}
+<dl class="detail-fields">
+    {% for label, value in items %}
+    <dt>{{ label }}</dt><dd>{{ value|known }}</dd>
+    {% endfor %}
+</dl>
+{% endmacro %}
+{% block content %}
+<section class="browse-panel">
+    <h2>Variant Details — {{ variant.clinvar_variation_id }}</h2>
+    <p><strong>{{ variant.variant_name|known }}</strong></p>
+    <p>Associated target genes
+        {% for gene in genes %}
+        <a href="{{ url('browse.cgi', gene=gene.gene_symbol) }}">{{ gene.gene_symbol }}</a>{{ ', ' if not loop.last else '' }}
+        {% else %}Unknown{% endfor %}
+    </p>
+    <p><a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/{{ variant.clinvar_variation_id }}/">View original record in NCBI ClinVar</a></p>
+</section>
+<section class="browse-panel">
+    <h2>Genomic Information</h2>
+    {{ fields([('Reference assembly', variant.assembly), ('Chromosome', variant.chromosome),
+               ('Start position', variant.start_position), ('End position', variant.end_position),
+               ('Variant type', variant.variant_type), ('Reference allele', variant.reference_allele),
+               ('Alternate allele', variant.alternate_allele), ('Allele ID', variant.allele_id), ('rsID', variant.rsid)]) }}
+    <p class="hint">Coordinates come from the ClinVar summary. Allele representations may use VCF conventions.</p>
+</section>
+<section class="browse-panel">
+    <h2>Clinical Information</h2>
+    {{ fields([('Aggregate clinical significance', variant.clinical_significance),
+               ('Review status', variant.review_status),
+               ('Review stars', variant.review_stars ~ '/4' if variant.review_stars is not none else none),
+               ('Last evaluated', variant.last_evaluated)]) }}
+    {% if conflict %}
+    <p><strong>Conflicting classifications.</strong> Submitters disagree about this variant. Follow the ClinVar link to inspect their individual interpretations.</p>
+    {% endif %}
+    <p class="hint">Review stars reflect the level of review. This browser stores aggregate classifications. See the original ClinVar record for individual submissions and condition-specific classifications.</p>
+</section>
+<section class="browse-panel">
+    <h2>Associated Conditions ({{ conditions|length|countfmt }})</h2>
+    <div class="table-scroll">
+        <table class="variant-table">
+            <thead><tr><th scope="col">Condition</th><th scope="col">Condition identifiers</th></tr></thead>
+            <tbody>
+                {% for condition in conditions %}
+                <tr><td>{{ condition.condition_name }}</td><td>{{ condition.condition_identifier or 'Not provided' }}</td></tr>
+                {% else %}
+                <tr><td colspan="2">No associated conditions recorded.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="hint">A condition association does not establish that a variant causes that condition.</p>
+    <p><a href="browse.cgi">Browse variants</a> · <a href="search.cgi">Search variants</a></p>
+</section>
+{% endblock %}

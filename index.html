@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hereditary Cancer Variant Browser</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Hereditary Cancer Variant Browser</h1>
+    <p>Explore genetic variants in hereditary cancer-associated genes</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="cgi-bin/browse.cgi">Browse Variants</a>
+    <a href="cgi-bin/search.cgi">Search</a>
+</nav>
+
+<main>
+
+    <section class="intro">
+        <h2>Explore Hereditary Cancer Variants</h2>
+        <p>
+            This application provides access to genetic variant records
+            from NCBI ClinVar for five genes associated with hereditary
+            cancer. Users can explore genomic locations, clinical
+            significance, variant types, review status, and associated
+            conditions.
+        </p>
+    </section>
+
+    <section class="search-section">
+        <h2>Search Variants</h2>
+
+        <form action="cgi-bin/search.cgi" method="get">
+            <label for="search">Enter a search term</label>
+
+            <div class="search-bar">
+                <input type="search" id="search" name="q"
+                    maxlength="200" placeholder="Gene, HGVS, rsID, variant ID, or condition"
+                    required>
+                <button type="submit">Search</button>
+            </div>
+        </form>
+
+        <p class="hint">
+            Examples: BRCA1, rs80357064, breast cancer
+        </p>
+    </section>
+
+    <section>
+        <h2>Browse by Gene</h2>
+
+        <div class="gene-grid">
+
+            <a class="gene-card"
+               href="cgi-bin/browse.cgi?gene=BRCA1">
+                <h3>BRCA1</h3>
+                <p>BRCA1 DNA repair associated</p>
+                <span>Browse variants &rarr;</span>
+            </a>
+
+            <a class="gene-card"
+               href="cgi-bin/browse.cgi?gene=BRCA2">
+                <h3>BRCA2</h3>
+                <p>BRCA2 DNA repair associated</p>
+                <span>Browse variants &rarr;</span>
+            </a>
+
+            <a class="gene-card"
+               href="cgi-bin/browse.cgi?gene=TP53">
+                <h3>TP53</h3>
+                <p>Tumor protein p53</p>
+                <span>Browse variants &rarr;</span>
+            </a>
+
+            <a class="gene-card"
+               href="cgi-bin/browse.cgi?gene=PALB2">
+                <h3>PALB2</h3>
+                <p>Partner and localizer of BRCA2</p>
+                <span>Browse variants &rarr;</span>
+            </a>
+
+            <a class="gene-card"
+               href="cgi-bin/browse.cgi?gene=ATM">
+                <h3>ATM</h3>
+                <p>ATM serine/threonine kinase</p>
+                <span>Browse variants &rarr;</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="data-info">
+        <h2>About the Data</h2>
+        <p>
+            Variant records were obtained from
+            <a href="https://www.ncbi.nlm.nih.gov/clinvar/">NCBI ClinVar</a>
+            and filtered to include the five supported genes using
+            the GRCh38 human reference genome assembly.
+        </p>
+        <p>
+            This application is intended for educational and research
+            purposes and is not a clinical diagnostic tool.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Developed by Keidra Carter</p>
+</footer>
+
+</body>
+</html>
