@@ -1,9 +1,10 @@
 # Hereditary Cancer Variant Browser
 
-Explore **68,001 ClinVar variants** across **BRCA1, BRCA2, TP53, PALB2, and ATM** in a GRCh38 snapshot. Search a condition, compare classifications, and follow a genomic interval down to individual variant records.
+Search **68,001 ClinVar variants** across BRCA1, BRCA2, TP53, PALB2, and ATM. Compare clinical classifications and plot genomic positions on GRCh38.
 
-**Python · MySQL · Jinja2 · JavaScript · SVG**
-[Setup and database build](docs/setup.md) · [Screenshot tour](docs/tour.md) · [Analysis queries](sql/analysis.sql)
+`Python` `MySQL` `Jinja2` `JavaScript` `SVG`
+
+[Screenshot tour](docs/tour.md) · [Setup guide](docs/setup.md) · [SQL analysis](sql/analysis.sql)
 
 ![BRCA1 dashboard with 15,644 total records and 3,807 matching the Pathogenic filter](docs/screenshots/filtered-results.png)
 
